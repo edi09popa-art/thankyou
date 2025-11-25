@@ -4,173 +4,121 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
 
-body, html {
-  margin: 0;
-  padding: 0;
-  font-family: 'Montserrat', sans-serif;
-  color: #fff;
-  scroll-behavior: smooth;
+
+/* --- GENERAL SCALE UP FOR LARGE SCREENS --- */
+:root {
+--scale-factor: 1;
 }
+
+
+@media (min-width: 1400px) {
+:root { --scale-factor: 1.35; }
+}
+@media (min-width: 1700px) {
+:root { --scale-factor: 1.55; }
+}
+@media (min-width: 2000px) {
+:root { --scale-factor: 1.75; }
+}
+
+
+*, body, html {
+margin: 0;
+padding: 0;
+font-family: 'Montserrat', sans-serif;
+color: #fff;
+scroll-behavior: smooth;
+transform-origin: top center;
+}
+
 
 body {
-  background: url('hainasite.jpg') no-repeat center center / cover;
-  position: relative;
+background: url('hainasite.jpg') no-repeat center center / cover;
+position: relative;
+transform: scale(var(--scale-factor));
 }
+
+
 body::before {
-  content: '';
-  position: absolute;
-  top:0; left:0;
-  width: 100%; height: 100%;
-  backdrop-filter: blur(15px);
-  background-color: rgba(0,0,0,0.35);
-  z-index: 0;
+content: '';
+position: absolute;
+top:0; left:0;
+width: 100%; height: 100%;
+backdrop-filter: blur(15px);
+background-color: rgba(0,0,0,0.35);
+z-index: 0;
 }
+
 
 header {
-  position: fixed;
-  top: 0; left:0;
-  width: 100%;
-  z-index: 20;
-  background-color: rgba(0,0,0,0.6);
-  backdrop-filter: blur(12px);
-  padding: 25px 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+position: fixed;
+top: 0; left:0;
+width: 100%;
+z-index: 20;
+background-color: rgba(0,0,0,0.6);
+backdrop-filter: blur(12px);
+padding: calc(25px * var(--scale-factor)) calc(30px * var(--scale-factor));
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 4px 15px rgba(0,0,0,0.4);
 }
+
 
 header h1 {
-  font-size: 1.7rem;
-  margin: 0;
-  background: linear-gradient(45deg, #FFD700, #FFB700, #FFD700);
-  
-  font-weight: 800;
-  animation: gradientMove 6s ease-in-out infinite alternate;
+font-size: calc(1.7rem * var(--scale-factor));
+margin: 0;
+background: linear-gradient(45deg, #FFD700, #FFB700, #FFD700);
+font-weight: 800;
+animation: gradientMove 6s ease-in-out infinite alternate;
 }
+
 
 @keyframes gradientMove {
-  0% {background-position:0%;}
-  50% {background-position:100%;}
-  100% {background-position:0%;}
+0% {background-position:0%;}
+50% {background-position:100%;}
+100% {background-position:0%;}
 }
+
 
 main {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 150px 20px 100px 20px;
+position: relative;
+z-index: 10;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+padding: calc(150px * var(--scale-factor)) calc(20px * var(--scale-factor)) calc(100px * var(--scale-factor)) calc(20px * var(--scale-factor));
 }
+
 
 main h2 {
-  font-size: 3rem;
-  margin-bottom: 20px;
-  font-weight: 700;
-  background: linear-gradient(45deg, #FFD700, #FFB700, #FFD700);
-  animation: gradientMove 6s ease-in-out infinite alternate;
+font-size: calc(3rem * var(--scale-factor));
+margin-bottom: calc(20px * var(--scale-factor));
+font-weight: 700;
+background: linear-gradient(45deg, #FFD700, #FFB700, #FFD700);
+animation: gradientMove 6s ease-in-out infinite alternate;
 }
+
 
 main p {
-  font-size: 1.3rem;
-  max-width: 700px;
-  margin-bottom: 50px;
+font-size: calc(1.3rem * var(--scale-factor));
+max-width: calc(700px * var(--scale-factor));
+margin-bottom: calc(50px * var(--scale-factor));
 }
+
 
 .product-card {
-  background: rgba(0,0,0,0.75);
-  border-radius: 15px;
-  padding: 35px;
-  max-width: 420px;
-  text-align: center;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-  margin-bottom: 80px;
-  transition: transform 0.3s ease;
-}
-.product-card:hover {
-  transform: translateY(-5px);
-}
-.product-card h3 {
-  font-size: 1.9rem;
-  margin-bottom: 15px;
-  color: #FFD700;
-}
-.product-card p {
-  font-size: 1.05rem;
-  margin-bottom: 25px;
-  line-height: 1.5;
-}
-
-.download-button {
-  display: inline-block;
-  padding: 14px 30px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, #FFD700, #FFB700, #FFD700);
-  color: #000;
-  font-weight: 800;
-  text-decoration: none;
-  box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
-  transition: all 0.3s ease-in-out;
-  position: relative;
-  overflow: hidden;
-}
-.download-button::before {
-  content: '';
-  position: absolute;
-  top: 0; left: -100%;
-  width: 100%; height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent);
-  transition: all 0.5s;
-}
-.download-button:hover::before {
-  left: 100%;
-}
-.download-button:hover {
-  transform: scale(1.07);
-  box-shadow: 0 0 35px rgba(255, 215, 0, 0.8);
-}
-
-footer {
-  position: relative;
-  z-index: 10;
-  text-align: center;
-  padding: 40px 20px;
-  font-size: 12px;
-  color: #ccc;
-  background-color: rgba(0,0,0,0.6);
-  backdrop-filter: blur(12px);
-}
-
-@media(max-width: 500px) {
-  main h2 { font-size: 2rem; }
-  main p { font-size: 1.1rem; }
-}
-</style>
-</head>
-<body>
-
-<header>
-  <h1>ResellDreams</h1>
-</header>
-
-<main>
-  <p>Link-ul tău către produsul digital este gata </p>
-
-  <div class="product-card">
-    <h3>Produs Digital</h3>
-    <p>Apasă pe butonul de mai jos pentru a incepe.</p>
-    <a class="download-button" href="https://h5.weidian.com/miniapp/uni-shop-search/?shopId=211687012&spider_token=74ac#" target="_blank">incepe</a>
-  </div>
-</main>
-
-<footer>
-  © 2025 ResellDreams. Toate drepturile rezervate.
-</footer>
-
-</body>
+background: rgba(0,0,0,0.75);
+border-radius: calc(15px * var(--scale-factor));
+padding: calc(35px * var(--scale-factor));
+max-width: calc(420px * var(--scale-factor));
+text-align: center;
+box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+margin-bottom: calc(80px * var(--scale-factor));
+transition: transform 0.3s ease;
 </html>
